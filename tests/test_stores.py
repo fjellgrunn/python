@@ -186,3 +186,39 @@ def test_sql_uses_original_representation_for_guard():
         edit = ENTRY.with_fields(amountMinor=107)
         store.replace(ENTRY, edit)
         assert store.get(edit.key) == edit
+
+
+def test_numeric_snapshot_equality_is_recursive_and_type_safe():
+    a = ENTRY.with_fields(extra=[{"value": 1, "zero": -0.0}])
+    b = ENTRY.with_fields(extra=[{"zero": 0, "value": 1.0}])
+    assert a == b and hash(a) == hash(b)
+    assert type(b.to_dict()["extra"][0]["value"]) is float
+    for changed in (True, "1", 1.0000000000000002, None):
+        assert a != ENTRY.with_fields(extra=[{"value": changed, "zero": 0}])
+    assert a != ENTRY.with_fields(extra=[{"value": 1}])
+    assert ENTRY.with_fields(extra=[1, 2]) != ENTRY.with_fields(extra=[2, 1])
+
+
+@pytest.mark.parametrize("spelling", ["-1250.0", "-1.25e3", "-125000e-2"])
+def test_sql_numeric_reencoding_preserves_guards(spelling):
+    with closing(sqlite3.connect(":memory:")) as db:
+        store = SqlStore(db)
+        store.initialize()
+        store.create(ENTRY)
+        body = ENTRY.to_json().replace("-1250", spelling)
+        db.execute("UPDATE fjell_items SET body=?", (body,))
+        assert store.get(ENTRY.key) == ENTRY
+        assert not copy_verified(MemoryStore([ENTRY]), store, ENTRY.key)
+        for value in (-1250.5, -1249, "-1250", True):
+            different = ENTRY.with_fields(amountMinor=value)
+            with pytest.raises(Conflict):
+                store.replace(different, ENTRY)
+            with pytest.raises(Conflict):
+                store.remove(different)
+        assert db.execute("SELECT body FROM fjell_items").fetchone()[0] == body
+        edited = ENTRY.with_fields(category="stationery")
+        store.replace(ENTRY, edited)
+        assert store.get(ENTRY.key) == edited
+        db.execute("UPDATE fjell_items SET body=?", (body,))
+        store.remove(ENTRY)
+        assert store.get(ENTRY.key) is None

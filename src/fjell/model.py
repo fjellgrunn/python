@@ -204,7 +204,22 @@ def _validate(data: JsonObject) -> Key:
     return key
 
 
-@dataclass(frozen=True, slots=True, init=False)
+def _equal(left: Any, right: Any) -> bool:
+    """Compare validated JSON. Python's bool is a subtype of int."""
+    if type(left) in (int, float):
+        return type(right) in (int, float) and bool(left == right)
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(_equal(v, right[k]) for k, v in left.items())
+    if isinstance(left, list):
+        return len(left) == len(right) and all(
+            _equal(a, b) for a, b in zip(left, right, strict=True)
+        )
+    return bool(left == right)
+
+
+@dataclass(frozen=True, slots=True, init=False, eq=False)
 class Item:
     """An immutable JSON snapshot. Every access returns a fresh document."""
 
@@ -216,6 +231,17 @@ class Item:
         body = encode(dict(data))
         object.__setattr__(self, "key", _validate(decode(body)))
         object.__setattr__(self, "_body", body)
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Item):
+            return NotImplemented
+        return self.key == other.key and (
+            self._body == other._body or _equal(self.to_dict(), other.to_dict())
+        )
+
+    def __hash__(self) -> int:
+        # Equal snapshots can have different serialized numbers.
+        return hash(self.key)
 
     @classmethod
     def from_json(cls, text: str) -> Item:

@@ -66,6 +66,13 @@ the entry to another statement changes its identity.
 | remove | Hard delete the matching snapshot only | Conflict on absent or changed data |
 | copy_verified | True for a new copy, false for a verified identical retry | Conflict if missing, diverged or changed during verification |
 
+Snapshot equality compares parsed JSON recursively. Object member order and number
+spelling are immaterial. For example, -1250, -1250.0 and -1.25e3 compare equal.
+Array order matters. Booleans, strings and numbers remain distinct, including false,
+"0" and 0. Fractional numbers use IEEE 754 binary64 with no tolerance. Store exact
+decimals as strings when rounding would lose information. Key validation runs first
+and accepts only integer and string IDs.
+
 Check equality on full authoritative Items. A projection is not sufficient for replacement.
 A content guard cannot detect A → B → A. Include a server-managed, non-reused revision when
 the intervening edit matters. An I/O failure can leave the outcome unknown. Read back before
