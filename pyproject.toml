@@ -5,21 +5,38 @@ build-backend = "hatchling.build"
 [project]
 name = "fjell"
 description = "Fjell keys, items, readers and stores for Python"
-version = "0.1.0a1"
+version = "0.1.0a2"
 requires-python = ">=3.11"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-dependencies = []
+dependencies = [
+  "fjell-types @ git+https://github.com/fjellgrunn/python-types@deb16285d7f57ea5e4dc99bd98cae6e60ede4511",
+  "fjell-logging @ git+https://github.com/fjellgrunn/python-logging@e883770bd29160a8bf5370c15a8b6988415ddb27",
+  "fjell-validation @ git+https://github.com/fjellgrunn/python-validation@f35f435b939695f5b3b4d2dd4ee6f919e76302f2",
+  "fjell-core @ git+https://github.com/fjellgrunn/python-core@a52f559c3d45a30109ca53cae544a382e5309e34",
+  "fjell-registry @ git+https://github.com/fjellgrunn/python-registry@cae8657bd393d78ae7a17c924be76a0054dab63a",
+  "fjell-lib @ git+https://github.com/fjellgrunn/python-lib@de490f7139c5bb06c2ad94a1c955e20b31ee093d",
+  "fjell-lib-fs @ git+https://github.com/fjellgrunn/python-lib-fs@0fe32363c9d360e31f6ad09454b572d5aa213c83",
+  "fjell-lib-sql @ git+https://github.com/fjellgrunn/python-lib-sql@f3514bd8d2bae6df3c2cd7302bc0349d8c1404b3",
+  "fjell-http-api @ git+https://github.com/fjellgrunn/python-http-api@0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167",
+  "fjell-client-api @ git+https://github.com/fjellgrunn/python-client-api@62aed8f16879e490c31690ef43a61b5baca04846",
+  "fjell-router @ git+https://github.com/fjellgrunn/python-router@7b978cc3b2605e10f9aa390e633394d8adbc7471",
+  "fjell-cache @ git+https://github.com/fjellgrunn/python-cache@e71cf8525f33515cd9d2fef7864176678455f733",
+  "fjell-graph-api @ git+https://github.com/fjellgrunn/python-graph-api@e76f81feb8be8f5643b2227861fafd69dee9735c"
+]
 
 [project.urls]
 Repository = "https://github.com/fjellgrunn/python"
 
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.2,<4"]
-firestore = ["google-cloud-firestore>=2.21,<3"]
-gcs = ["google-cloud-storage>=3,<4"]
+firestore = ["fjell-lib-firestore @ git+https://github.com/fjellgrunn/python-lib-firestore@4e9c825a0abc87eccd5b9368979a674735c71f24"]
+gcs = ["fjell-lib-gcs @ git+https://github.com/fjellgrunn/python-lib-gcs@72984c151f6ba032e56a2f632e6cec3fd06e0024"]
 dev = ["pytest>=8", "mypy>=1.15", "ruff>=0.11", "pytest-cov>=6", "build>=1.2"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel.force-include]
 "AGENTS.md" = "fjell/guides/AGENTS.md"

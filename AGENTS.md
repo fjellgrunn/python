@@ -12,3 +12,8 @@ In a wheel, these files and the examples live in fjell/guides.
    zero ID and the string "0", reversed ancestry, conflicting identities and wrong scopes.
 5. Build with python -m build. Inspect the wheel and verify imports from a clean directory.
    Do not publish as part of a test.
+
+This repository is the integration entry point. See [component ownership](docs/components.md).
+Keep implementations in their individual repositories. For changes to pins, test a fresh
+installation that fetches reviewed revisions from GitHub and check the public imports.
+The component builds and this integration suite serve different purposes. Run both.

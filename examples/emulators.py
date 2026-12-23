@@ -6,13 +6,16 @@ import argparse
 import os
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from typing import TYPE_CHECKING
 from uuid import uuid4
 
 from google.auth.credentials import AnonymousCredentials
 from ledger import HERE, ROUTE, connect, export_rows, import_rows
 
 from fjell import Duplicate, Item, Key, Route, Segment, dumps, loads
-from fjell.cloud import Firestore, Gcs
+
+if TYPE_CHECKING:
+    from fjell.cloud import Firestore, Gcs
 
 
 def routes() -> dict[str, Route]:
@@ -30,6 +33,8 @@ def readers(backend: str) -> dict[str, Firestore | Gcs]:
     if backend == "firestore":
         from google.cloud import firestore
 
+        from fjell.cloud import Firestore
+
         if os.getenv("FIRESTORE_EMULATOR_HOST") != "127.0.0.1:8787":
             raise RuntimeError("Start the loopback Firestore emulator at 127.0.0.1:8787")
         client = firestore.Client(project="demo-fjell", credentials=credentials)
@@ -37,6 +42,8 @@ def readers(backend: str) -> dict[str, Firestore | Gcs]:
             kt: Firestore(client, route, namespace=namespace) for kt, route in routes().items()
         }
     from google.cloud import storage
+
+    from fjell.cloud import Gcs
 
     host = "http://127.0.0.1:8788"
     if os.getenv("STORAGE_EMULATOR_HOST") != host:

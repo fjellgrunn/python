@@ -51,3 +51,44 @@ python -m pytest --cov=fjell --cov-branch
 The harness uses anonymous SDK clients and fresh namespaces. It exercises operation
 semantics, not production IAM, latency or billing. Stop and discard the emulators after
 the run. Never substitute a live project or bucket for an emulator.
+
+## Follow a component change
+
+Use the [component ownership table](components.md) to find the source and revision.
+Run that component's own tests before exercising the corresponding example here.
+For graph changes compare the account projection with the TypeScript fixture. Test
+a denied merchant even if the caller has full statement access. For cloud changes
+use the component's pinned emulator script. Exercise concurrent writes between a
+successful read and a conditional replace or delete.
+
+## Round-trip documents and objects between languages
+
+Check out the [Python](https://github.com/fjellgrunn/python) and
+[Rust](https://github.com/fjellgrunn/rust) integration repositories side by side
+as `python` and `rust`. Install Python with the firestore and gcs extras.
+Use isolated emulators only. With the servers running on the ports below, execute
+these four commands from their shared parent directory in the same shell.
+
+```sh
+export FIRESTORE_EMULATOR_HOST=127.0.0.1:8787
+export STORAGE_EMULATOR_HOST=http://127.0.0.1:8788
+ns=$(python python/examples/cloud_exchange.py)
+cargo run --manifest-path rust/Cargo.toml --locked --features firestore,gcs --example cloud_exchange -- "$ns" edit
+python python/examples/cloud_exchange.py --confirm "$ns"
+cargo run --manifest-path rust/Cargo.toml --locked --features firestore,gcs --example cloud_exchange -- "$ns" verify
+```
+
+Python writes five Items to both services. Rust reads each one, changes the category
+of entry zero, rejects a stale delete and creates a second entry zero under another
+account. Python verifies those changes, rejects a stale write, confirms the category
+and removes only the second copy. Rust reads both stores again to check the outcome.
+Discard the emulators with their disposable fixtures.
+
+To start and stop both emulators around a test command, use the two
+[Firestore](https://github.com/fjellgrunn/rust-lib-firestore/blob/main/tests/with-emulator.sh)
+and [GCS](https://github.com/fjellgrunn/rust-lib-gcs/blob/main/tests/with-emulator.sh)
+scripts from the component repositories. Each script runs its arguments as a command
+and stops only the container it started. For example, put the commands above in a
+local `exchange.sh` with `set -eu` and run
+`bash rust-lib-firestore/tests/with-emulator.sh bash rust-lib-gcs/tests/with-emulator.sh bash exchange.sh`.
+Use a clean checkout and reserve both ports first.

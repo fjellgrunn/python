@@ -103,3 +103,18 @@ and explicitly allowed reference keys. It hides missing, denied and deleted reco
 404 and rejects malformed paths with 400. A host application supplies authentication,
 scope, transport security, timeouts and safe error mapping. Use private, no-store headers.
 There are no remote mutation routes in this preview.
+
+## Additional readers and adapters
+
+The [component list](components.md) identifies the implementation of each contract.
+Both ports use a dedicated `fjell/{namespace}` prefix and a typed route for the preview
+Firestore and GCS layouts. GCS adds `.json` to the complete name. Check event strings,
+field restrictions and identifier types before changing adapters. The caller supplies an
+authenticated SDK or HTTP transport. Check permissions separately. Use a distinct prefix
+for each incompatible route. Neither adapter discovers old layouts or migrates data.
+
+The graph reader projects an ordered snapshot through a server-defined schema. It
+authorizes each visited key and paginates each parent's visible matches independently.
+The host must scope source access, select a stable snapshot and decide whether deleted
+records belong in that snapshot. A graph response is a view and cannot reconstruct
+unselected Item fields.

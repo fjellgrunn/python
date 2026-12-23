@@ -1,8 +1,16 @@
 # Fjell for Python
 
+**[Browse all 15 component repositories](docs/components.md)** · [Language comparison](https://getfjell.com/languages.html) · [Agent playbooks](docs/playbooks.md)
+
+Use this repository for the integrated API, examples and cross-component tests. Each
+component has its own source, dependencies, documentation and CI. This checkout pins
+tested Git revisions. Install just [types](https://github.com/fjellgrunn/python-types) or
+[one storage adapter](https://github.com/fjellgrunn/python-lib-sql) when that is all your application needs.
+
+
 **Source preview · Python 3.11+ · Apache-2.0.** Work with the same account entry in a
 relational store, a JSON file, an object, a document or a scoped cache. The core uses
-the standard library. Install from this checkout. No PyPI release is assumed.
+the shared types package and standard library. Install from this checkout. No PyPI release is assumed.
 
 ```sh
 python -m venv .venv
@@ -52,8 +60,8 @@ for the distinction between references, containment and physical storage.
   document per Item uses fjell/{namespace} plus the route path. Objects add .json.
   Firestore transactions and GCS generation guards protect writes. These layouts do not
   import old TypeScript paths automatically. See the [emulator playbook](docs/playbooks.md).
-- [Graph API](https://github.com/fjellgrunn/graph-api) can read the exported five-item
-  array. [Rust](https://github.com/fjellgrunn/rust) uses the same key corpus and file layout.
+- [Python graph API](https://github.com/fjellgrunn/python-graph-api) projects the same five-item
+  array as the [TypeScript graph](https://github.com/fjellgrunn/graph-api). [Rust](https://github.com/fjellgrunn/rust) uses the same key corpus and file layout.
 
 The preview is a starting point. It does not replicate all Fjell 5 filters, hooks, actions,
 pagination, validation, cache invalidation or HTTP semantics. No React layer is included.

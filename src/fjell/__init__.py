@@ -1,5 +1,10 @@
 """Fjell for Python. See the packaged guides for the supported wire profile."""
 
+from fjell_graph_api import Graph
+from fjell_lib import Library
+from fjell_logging import Operation, Outcome, emit
+from fjell_validation import validate_snapshot
+
 from .cache import Cache, CachedStore
 from .files import FileStore
 from .http import Client, Endpoint, Registry, Response, Route, Segment
@@ -19,6 +24,12 @@ from .store import (
 )
 
 __all__ = [
+    "Library",
+    "Graph",
+    "Operation",
+    "Outcome",
+    "emit",
+    "validate_snapshot",
     "FileStore",
     "Collection",
     "copy_verified",
