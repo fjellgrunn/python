@@ -1,0 +1,367 @@
+{
+  "valid": [
+    {
+      "key": {
+        "kt": "account",
+        "pk": "acct-7"
+      },
+      "token": "[\"account\",\"acct-7\"]"
+    },
+    {
+      "key": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "token": "[\"entry\",0,[\"statement\",\"2026-11\"],[\"account\",\"acct-7\"]]"
+    },
+    {
+      "key": {
+        "kt": "entry",
+        "pk": "0",
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "token": "[\"entry\",\"0\",[\"statement\",\"2026-11\"],[\"account\",\"acct-7\"]]"
+    },
+    {
+      "key": {
+        "kt": "a",
+        "pk": -9007199254740991
+      },
+      "token": "[\"a\",-9007199254740991]"
+    },
+    {
+      "key": {
+        "kt": "item",
+        "pk": "雪/é🐧",
+        "loc": [
+          {
+            "kt": "a",
+            "lk": 0
+          }
+        ]
+      },
+      "token": "[\"item\",\"雪/é🐧\",[\"a\",0]]"
+    },
+    {
+      "key": {
+        "kt": "item",
+        "pk": "[]|:,\""
+      },
+      "token": "[\"item\",\"[]|:,\\\"\"]"
+    },
+    {
+      "key": {
+        "kt": "item",
+        "pk": 1,
+        "loc": [
+          {
+            "kt": "level",
+            "lk": 0
+          },
+          {
+            "kt": "level",
+            "lk": 1
+          },
+          {
+            "kt": "level",
+            "lk": 2
+          },
+          {
+            "kt": "level",
+            "lk": 3
+          },
+          {
+            "kt": "level",
+            "lk": 4
+          }
+        ]
+      },
+      "token": "[\"item\",1,[\"level\",0],[\"level\",1],[\"level\",2],[\"level\",3],[\"level\",4]]"
+    }
+  ],
+  "invalid": [
+    {},
+    null,
+    [],
+    {
+      "kt": "",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "constructor",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "prototype",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "invalid/segment",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ],
+      "extra": 0
+    },
+    {
+      "kt": "entry",
+      "pk": null,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": true,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": false,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": 9007199254740992,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": 1.25,
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": "",
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": [],
+      "loc": [
+        {
+          "kt": "statement",
+          "lk": "2026-11"
+        },
+        {
+          "kt": "account",
+          "lk": "acct-7"
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": 0,
+      "loc": null
+    },
+    {
+      "kt": "entry",
+      "pk": 0,
+      "loc": []
+    },
+    {
+      "kt": "entry",
+      "pk": 0,
+      "loc": [
+        1
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "x",
+          "pk": 0
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "x",
+          "lk": false
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "x",
+          "lk": 1,
+          "extra": 1
+        }
+      ]
+    },
+    {
+      "kt": "entry",
+      "pk": 0,
+      "loc": [
+        {
+          "kt": "x",
+          "lk": 0
+        },
+        {
+          "kt": "x",
+          "lk": 0
+        },
+        {
+          "kt": "x",
+          "lk": 0
+        },
+        {
+          "kt": "x",
+          "lk": 0
+        },
+        {
+          "kt": "x",
+          "lk": 0
+        },
+        {
+          "kt": "x",
+          "lk": 0
+        }
+      ]
+    }
+  ]
+}
