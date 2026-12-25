@@ -1,0 +1,63 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python",
+  "title": "Python integration",
+  "role": "python",
+  "language": "python",
+  "distribution": {
+    "name": "fjell",
+    "channel": "preview",
+    "version": "0.1.0a2",
+    "entry": "fjell/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "The integrated Python checkout pins several component repositories that share the same key representation. Use it to check interaction between them.",
+    "skip": "Install just the component required for a single purpose. A small key type does not require the entire integration project.",
+    "boundary": "A local optional driver test covers only that driver. Keep exact Git revisions in the report because preview version labels can be shared across commits."
+  },
+  "integration": {
+    "surface": [
+      "pyproject.toml",
+      "tests/test_bridges.py"
+    ],
+    "approach": "Read the direct Git requirements for shared types and adapters. Verify the installed component versions and import locations from a fresh virtual environment before copying an umbrella example.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Read the direct source revisions in the project metadata. Select a reader and a store from the integrated API, then exercise one typed key across both.",
+    "accept": "A lookup still uses the complete address and the original numeric ID after the transfer.",
+    "reject": "Return a record from a different account or use an outdated expected value. Require a clear failure and read back the unchanged winner.",
+    "report": "Show installed distribution metadata, the source revisions and the script output from an isolated virtual environment."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python",
+    "revision": "ab168c609eaa31b6029a15334476b50cc3904609",
+    "referenceVersion": "0.1.0a2",
+    "path": "tests/test_components.py",
+    "sha256": "f73e89f616a3a51529d2eee21cae9ce264b34e370aaf07f028fc40f60e46db15",
+    "url": "https://github.com/fjellgrunn/python/blob/ab168c609eaa31b6029a15334476b50cc3904609/tests/test_components.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_components.py"
+    ]
+  },
+  "related": [
+    "python-core",
+    "python-lib",
+    "conformance"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

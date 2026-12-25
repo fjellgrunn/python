@@ -39,13 +39,15 @@ dev = ["pytest>=8", "mypy>=1.15", "ruff>=0.11", "pytest-cov>=6", "build>=1.2"]
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel.force-include]
+"FJELL_AGENT.json" = "fjell/guides/FJELL_AGENT.json"
+"agent" = "fjell/guides/agent"
 "AGENTS.md" = "fjell/guides/AGENTS.md"
 "docs" = "fjell/guides/docs"
 "fixtures" = "fjell/guides/fixtures"
 "examples" = "fjell/guides/examples"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "docs", "examples", "fixtures", "tests", "README.md", "AGENTS.md", "LICENSE"]
+include = ["FJELL_AGENT.json", "agent", "src", "docs", "examples", "fixtures", "tests", "README.md", "AGENTS.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "examples"]
