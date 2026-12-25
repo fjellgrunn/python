@@ -1,6 +1,12 @@
+[![Fjell Python · Language guide. Build with the Python libraries.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python.jpg)](https://getfjell.com/languages.html#python)
+
+[Field guide](https://getfjell.com/languages.html#python) · [Library map](https://getfjell.com/architecture.html) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell for Python
 
-**[Browse all 15 component repositories](docs/components.md)** · [Language comparison](https://getfjell.com/languages.html) · [Agent playbooks](docs/playbooks.md)
+> Use the integration examples to try several Python libraries together. Start with a single component if your service only needs typed keys or one adapter.
+
+**[Browse the 15 integrated components](docs/components.md)** · [Language comparison](https://getfjell.com/languages.html) · [Agent playbooks](docs/playbooks.md)
 
 Use this repository for the integrated API, examples and cross-component tests. Each
 component has its own source, dependencies, documentation and CI. This checkout pins
